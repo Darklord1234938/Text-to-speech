@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text to Speech</title>
+
+<!-- Alpine.js -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<!-- TailwindCSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body x-data="Speech()" class="min-h-screen bg-gradient-to-br from-purple-400 to-blue-400 flex flex-col items-center justify-center p-6">
+
+    <h1 class="text-4xl md:text-5xl font-bold text-white mb-10 drop-shadow-lg">Text to Speech</h1>
+
+    <textarea x-model="text" placeholder="Type something to speak..." 
+        class="w-full max-w-lg h-32 p-4 rounded-xl shadow-lg border-2 border-white/30 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50 resize-none mb-6 text-lg"></textarea>
+
+    <div class="w-full max-w-lg space-y-6 mb-8">
+        <!-- Volume -->
+        <div class="flex items-center gap-4">
+            <label class="text-white font-semibold w-20">Volume</label>
+            <input type="range" min="1" max="100" x-model="vol" class="flex-1 accent-green-400">
+            <span class="text-white w-10 text-center font-semibold" x-text="vol"></span>
+        </div>
+
+        <!-- Rate -->
+        <div class="flex items-center gap-4">
+            <label class="text-white font-semibold w-20">Rate</label>
+            <input type="range" min="1" max="100" x-model="rate" class="flex-1 accent-yellow-400">
+            <span class="text-white w-10 text-center font-semibold" x-text="rate"></span>
+        </div>
+
+        <!-- Pitch -->
+        <div class="flex items-center gap-4">
+            <label class="text-white font-semibold w-20">Pitch</label>
+            <input type="range" min="1" max="100" x-model="pitch" class="flex-1 accent-pink-400">
+            <span class="text-white w-10 text-center font-semibold" x-text="pitch"></span>
+        </div>
+    </div>
+
+    <button @click="Say()" 
+        class="px-8 py-3 bg-gradient-to-r from-green-400 to-teal-400 text-white font-bold rounded-xl shadow-lg hover:scale-105 hover:shadow-2xl transition transform">
+        Speak
+    </button>
+
+</body>
+
+<script>
+function Speech() {
+    return {
+        text:'',
+        vol:80,
+        Volume() {return this.vol / 100},
+        rate:12,
+        Rate() {return this.rate / 10},
+        pitch:75,
+        Pitch() {return this.pitch / 50},
+
+        Say() {
+            const msg = new SpeechSynthesisUtterance(this.text);
+            msg.volume = this.Volume();
+            msg.rate = this.Rate();
+            msg.pitch = this.Pitch();
+            msg.lang = "en-US";
+            window.speechSynthesis.speak(msg);
+        }
+    }
+}
+</script>
+</html>
